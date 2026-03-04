@@ -43,3 +43,19 @@ class TrackerRegistry:
         """Check if a registered tracker is MOT."""
         tracker_cls = cls.get(name)
         return issubclass(tracker_cls, BaseMultiObjectTracker)
+
+
+# Register built-in SOT trackers
+from tracker_bench.trackers.opencv_legacy import (
+    CSRTTracker,
+    KCFTracker,
+    MOSSETracker,
+    MedianFlowTracker,
+    MILTracker,
+)
+
+TrackerRegistry.register("csrt", CSRTTracker)
+TrackerRegistry.register("kcf", KCFTracker)
+TrackerRegistry.register("mosse", MOSSETracker)
+TrackerRegistry.register("medianflow", MedianFlowTracker)
+TrackerRegistry.register("mil", MILTracker)
