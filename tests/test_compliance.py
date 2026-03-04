@@ -2,11 +2,8 @@
 
 import math
 
-import numpy as np
-import pytest
-
-from tracker_bench.trackers.examples.my_custom_sot_tracker import StaticTracker
 from tracker_bench.trackers.examples.my_custom_mot_tracker import NullMOTTracker
+from tracker_bench.trackers.examples.my_custom_sot_tracker import StaticTracker
 
 
 class TestSOTCompliance:

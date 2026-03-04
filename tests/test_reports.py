@@ -3,8 +3,6 @@
 import csv
 import json
 
-import pytest
-
 from tracker_bench.evaluation.reports import (
     generate_csv,
     generate_json,
@@ -16,8 +14,8 @@ from tracker_bench.evaluation.results_schema import (
     FrameResult,
     ResultsBundle,
     SOTMetrics,
-    TrackletResult,
     TrackerMeta,
+    TrackletResult,
 )
 
 

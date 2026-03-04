@@ -10,7 +10,6 @@ from tracker_bench.config.schema import BenchConfig
 from tracker_bench.datasets.registry import DatasetRegistry
 from tracker_bench.evaluation.results_schema import (
     DatasetMeta,
-    MOTMetrics,
     ResultsBundle,
     RunMeta,
     TrackerMeta,

@@ -1,13 +1,12 @@
 """Tests for debug mode."""
 
 import csv
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-from tracker_bench.debug.recorder import DebugRecorder
 from tracker_bench.debug.interactive import parse_roi
+from tracker_bench.debug.recorder import DebugRecorder
 
 
 def test_recorder_writes_csv(tmp_path):

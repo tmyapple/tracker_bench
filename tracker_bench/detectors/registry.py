@@ -30,4 +30,5 @@ class DetectorRegistry:
 
 # Register built-in detectors
 from tracker_bench.detectors.yolov8_onnx import YOLOv8OnnxDetector
+
 DetectorRegistry.register("yolov8", YOLOv8OnnxDetector)

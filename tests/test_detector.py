@@ -5,7 +5,7 @@ import pytest
 
 from tracker_bench.detectors.base_detector import BaseDetector, Detection
 from tracker_bench.detectors.registry import DetectorRegistry
-from tracker_bench.detectors.yolov8_onnx import _letterbox, _nms, YOLOv8OnnxDetector
+from tracker_bench.detectors.yolov8_onnx import YOLOv8OnnxDetector, _letterbox, _nms
 
 
 def test_detector_abc_cannot_instantiate():

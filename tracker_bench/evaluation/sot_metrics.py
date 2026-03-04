@@ -87,7 +87,7 @@ def compute_sot_metrics(frame_results: list) -> dict:
     """Compute all SOT metrics from per-frame results.
 
     Args:
-        frame_results: List of FrameResult objects (or dicts with iou, center_error, elapsed_ms, ok).
+        frame_results: List of FrameResult objects or dicts with metric fields.
 
     Returns:
         Dict of metric values compatible with SOTMetrics model.

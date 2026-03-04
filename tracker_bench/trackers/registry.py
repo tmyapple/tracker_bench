@@ -49,9 +49,9 @@ class TrackerRegistry:
 from tracker_bench.trackers.opencv_legacy import (
     CSRTTracker,
     KCFTracker,
-    MOSSETracker,
     MedianFlowTracker,
     MILTracker,
+    MOSSETracker,
 )
 
 TrackerRegistry.register("csrt", CSRTTracker)

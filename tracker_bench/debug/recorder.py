@@ -50,7 +50,10 @@ class DebugRecorder:
     ) -> None:
         """Record a frame's tracking result."""
         x, y, w, h = bbox if ok else [0, 0, 0, 0]
-        self._csv_writer.writerow([frame_id, f"{x:.2f}", f"{y:.2f}", f"{w:.2f}", f"{h:.2f}", int(ok), f"{iou:.4f}", f"{center_error:.2f}"])
+        self._csv_writer.writerow([
+            frame_id, f"{x:.2f}", f"{y:.2f}", f"{w:.2f}", f"{h:.2f}",
+            int(ok), f"{iou:.4f}", f"{center_error:.2f}",
+        ])
 
     def write_video_frame(self, frame: np.ndarray) -> None:
         """Write a frame to the video file."""

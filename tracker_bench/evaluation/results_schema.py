@@ -20,7 +20,6 @@ class RunMeta(BaseModel):
     def auto_populate(cls) -> RunMeta:
         """Create RunMeta with auto-detected system info."""
         import datetime
-        import hashlib
         import platform
         import sys
 

@@ -1,10 +1,9 @@
 """Tests for tracker interface contracts."""
 
-import numpy as np
 import pytest
 
-from tracker_bench.trackers.base_sot import BaseSingleObjectTracker
 from tracker_bench.trackers.base_mot import BaseMultiObjectTracker
+from tracker_bench.trackers.base_sot import BaseSingleObjectTracker
 from tracker_bench.trackers.registry import TrackerRegistry
 
 
@@ -113,7 +112,11 @@ class TestOpenCVWrappers:
     def test_tracker_name_property(self):
         """Tracker name property returns correct string."""
         from tracker_bench.trackers.opencv_legacy import (
-            CSRTTracker, KCFTracker, MOSSETracker, MedianFlowTracker, MILTracker,
+            CSRTTracker,
+            KCFTracker,
+            MedianFlowTracker,
+            MILTracker,
+            MOSSETracker,
         )
 
         assert CSRTTracker().name == "csrt"

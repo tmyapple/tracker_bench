@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from tracker_bench.evaluation.sot_metrics import compute_iou, center_error
+from tracker_bench.evaluation.sot_metrics import center_error, compute_iou
 
 
 def test_iou_perfect_overlap():

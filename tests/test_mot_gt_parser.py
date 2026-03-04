@@ -1,11 +1,9 @@
 """Tests for MOT GT parser."""
 
-from pathlib import Path
 
 from tracker_bench.datasets.motchallenge import (
     MOTChallengeDataset,
     _parse_gt,
-    Tracklet,
 )
 
 

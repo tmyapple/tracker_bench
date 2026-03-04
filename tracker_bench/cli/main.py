@@ -89,13 +89,13 @@ def cmd_bench(args: argparse.Namespace) -> None:
         results = runner.run()
 
     # Generate reports
+    from tracker_bench.evaluation.plots import plot_precision_curve, plot_success_curve
     from tracker_bench.evaluation.reports import (
         generate_csv,
         generate_json,
         generate_markdown,
         generate_per_sequence_csv,
     )
-    from tracker_bench.evaluation.plots import plot_success_curve, plot_precision_curve
 
     output_dir = Path(config.output.dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -140,8 +140,8 @@ def cmd_debug(args: argparse.Namespace) -> None:
 
 def cmd_detect(args: argparse.Namespace) -> None:
     """Run offline detection."""
-    from tracker_bench.detectors.registry import DetectorRegistry
     from tracker_bench.datasets.registry import DatasetRegistry
+    from tracker_bench.detectors.registry import DetectorRegistry
 
     detector_cls = DetectorRegistry.get(args.detector)
     detector = detector_cls(model_path=Path(args.model))
@@ -185,12 +185,13 @@ def cmd_detect(args: argparse.Namespace) -> None:
 def cmd_report(args: argparse.Namespace) -> None:
     """Generate reports from saved results."""
     import json as json_mod
-    from tracker_bench.evaluation.results_schema import ResultsBundle
+
     from tracker_bench.evaluation.reports import (
         generate_csv,
         generate_json,
         generate_markdown,
     )
+    from tracker_bench.evaluation.results_schema import ResultsBundle
 
     with open(args.results) as f:
         data = json_mod.load(f)

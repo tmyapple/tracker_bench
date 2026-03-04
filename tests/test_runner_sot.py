@@ -1,7 +1,6 @@
 """Tests for SOT evaluation runner."""
 
 import numpy as np
-import pytest
 
 from tracker_bench.config.schema import BenchConfig
 from tracker_bench.evaluation.runner_sot import SOTRunner

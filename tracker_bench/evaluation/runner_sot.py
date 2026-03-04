@@ -15,10 +15,10 @@ from tracker_bench.evaluation.results_schema import (
     ResultsBundle,
     RunMeta,
     SOTMetrics,
-    TrackletResult,
     TrackerMeta,
+    TrackletResult,
 )
-from tracker_bench.evaluation.sot_metrics import compute_iou, center_error
+from tracker_bench.evaluation.sot_metrics import center_error, compute_iou
 from tracker_bench.trackers.base_sot import BaseSingleObjectTracker
 from tracker_bench.trackers.registry import TrackerRegistry
 

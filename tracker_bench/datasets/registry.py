@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 
 class DatasetRegistry:
     """Registry for dataset plugins."""
@@ -30,4 +28,5 @@ class DatasetRegistry:
 
 # Register built-in datasets
 from tracker_bench.datasets.motchallenge import MOTChallengeDataset
+
 DatasetRegistry.register("mot17", MOTChallengeDataset)

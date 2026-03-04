@@ -3,9 +3,8 @@
 import pytest
 
 from tracker_bench.evaluation.aggregations import (
-    aggregate_tracklet_metrics,
-    aggregate_sequence_metrics,
     _weighted_mean,
+    aggregate_tracklet_metrics,
 )
 from tracker_bench.evaluation.results_schema import FrameResult
 

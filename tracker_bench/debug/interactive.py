@@ -7,11 +7,10 @@ import logging
 from pathlib import Path
 
 import cv2
-import numpy as np
 
 from tracker_bench.datasets.registry import DatasetRegistry
+from tracker_bench.evaluation.sot_metrics import center_error, compute_iou
 from tracker_bench.trackers.registry import TrackerRegistry
-from tracker_bench.evaluation.sot_metrics import compute_iou, center_error
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +29,7 @@ def parse_roi(roi_str: str | None = None, roi_file: str | None = None) -> list[f
             return [float(x) for x in data]
         if isinstance(data, dict) and all(k in data for k in ("x", "y", "w", "h")):
             return [float(data["x"]), float(data["y"]), float(data["w"]), float(data["h"])]
-        raise ValueError(f"Invalid ROI file format")
+        raise ValueError("Invalid ROI file format")
     return None
 
 

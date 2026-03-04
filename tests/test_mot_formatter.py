@@ -2,7 +2,7 @@
 
 import pytest
 
-from tracker_bench.evaluation.mot_metrics.formatters import write_mot_results, read_mot_results
+from tracker_bench.evaluation.mot_metrics.formatters import read_mot_results, write_mot_results
 
 
 def test_write_read_roundtrip(tmp_path):

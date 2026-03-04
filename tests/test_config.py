@@ -8,7 +8,6 @@ import yaml
 from tracker_bench.config.schema import (
     BenchConfig,
     DatasetConfig,
-    TrackerConfig,
     load_config,
     merge_configs,
 )

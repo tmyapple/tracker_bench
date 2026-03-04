@@ -3,13 +3,13 @@
 import numpy as np
 import pytest
 
-from tracker_bench.evaluation.sot_metrics import (
-    success_curve,
-    success_auc,
-    precision_curve,
-    compute_sot_metrics,
-)
 from tracker_bench.evaluation.results_schema import FrameResult
+from tracker_bench.evaluation.sot_metrics import (
+    compute_sot_metrics,
+    precision_curve,
+    success_auc,
+    success_curve,
+)
 
 
 def test_success_curve_shape():
