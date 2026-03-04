@@ -16,6 +16,27 @@ class RunMeta(BaseModel):
     config_hash: str = ""
     git_commit: str = ""
 
+    @classmethod
+    def auto_populate(cls) -> RunMeta:
+        """Create RunMeta with auto-detected system info."""
+        import datetime
+        import hashlib
+        import platform
+        import sys
+
+        try:
+            import cv2
+            opencv_ver = cv2.__version__
+        except ImportError:
+            opencv_ver = "unknown"
+
+        return cls(
+            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            platform=platform.platform(),
+            python_version=sys.version.split()[0],
+            opencv_version=opencv_ver,
+        )
+
 
 class TrackerMeta(BaseModel):
     """Metadata about the tracker."""

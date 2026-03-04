@@ -76,8 +76,19 @@ class SOTRunner:
                         frames=frame_results,
                     ))
 
+        # Compute aggregate SOT metrics across all tracklets
+        all_frames = []
+        for tr in all_tracklet_results:
+            all_frames.extend(tr.frames)
+
+        sot_metrics = None
+        if all_frames:
+            from tracker_bench.evaluation.sot_metrics import compute_sot_metrics
+            metrics_dict = compute_sot_metrics(all_frames)
+            sot_metrics = SOTMetrics(**metrics_dict)
+
         # Build results bundle
-        run_meta = RunMeta()
+        run_meta = RunMeta.auto_populate()
         tracker_meta = TrackerMeta(
             name=",".join(tracker_names),
             params=cfg.tracker.params,
@@ -94,6 +105,7 @@ class SOTRunner:
             tracker_meta=tracker_meta,
             dataset_meta=dataset_meta,
             tracklet_results=all_tracklet_results,
+            sot_metrics=sot_metrics,
         )
 
         return bundle
