@@ -1,1 +1,83 @@
 """Pydantic config models for tracker-bench."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
+from pydantic import BaseModel, Field
+
+
+class DatasetConfig(BaseModel):
+    """Dataset configuration."""
+    model_config = {"extra": "forbid"}
+
+    name: str = "mot17"
+    root: Path = Path("~/.cache/tracker_bench/mot17").expanduser()
+    split: str = "train"
+    sequences: list[str] = Field(default_factory=list)
+    min_tracklet_length: int = 60
+    min_visibility: float = 0.5
+
+
+class TrackerConfig(BaseModel):
+    """Tracker configuration."""
+    model_config = {"extra": "forbid"}
+
+    names: list[str] = Field(default_factory=lambda: ["csrt"])
+    params: dict[str, dict] = Field(default_factory=dict)
+
+
+class DetectorConfig(BaseModel):
+    """Detector configuration."""
+    model_config = {"extra": "forbid", "protected_namespaces": ()}
+
+    name: str = "yolov8"
+    model_path: Optional[Path] = None
+    confidence: float = 0.5
+    nms_threshold: float = 0.45
+    classes: list[int] = Field(default_factory=lambda: [0])
+    device: str = "cpu"
+
+
+class DebugConfig(BaseModel):
+    """Debug/interactive mode configuration."""
+    model_config = {"extra": "forbid"}
+
+    enabled: bool = False
+    display: bool = True
+    record_video: bool = False
+    output_dir: Path = Path("outputs/debug")
+    roi: Optional[list[float]] = None
+
+
+class OutputConfig(BaseModel):
+    """Output configuration."""
+    model_config = {"extra": "forbid"}
+
+    dir: Path = Path("outputs")
+    formats: list[str] = Field(default_factory=lambda: ["csv", "json", "markdown"])
+    plots: bool = True
+    metrics: str = "all"
+
+
+class BenchConfig(BaseModel):
+    """Top-level benchmark configuration."""
+    model_config = {"extra": "forbid"}
+
+    mode: str = "sot"
+    dataset: DatasetConfig = Field(default_factory=DatasetConfig)
+    tracker: TrackerConfig = Field(default_factory=TrackerConfig)
+    detector: DetectorConfig = Field(default_factory=DetectorConfig)
+    debug: DebugConfig = Field(default_factory=DebugConfig)
+    output: OutputConfig = Field(default_factory=OutputConfig)
+
+
+def load_config(path: Path) -> BenchConfig:
+    """Load and validate config from YAML file."""
+    raise NotImplementedError
+
+
+def merge_configs(base: BenchConfig, override: dict) -> BenchConfig:
+    """Merge a base config with override values."""
+    raise NotImplementedError
