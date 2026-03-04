@@ -1,1 +1,36 @@
 # Default configuration for tracker-bench
+mode: sot
+
+dataset:
+  name: mot17
+  split: train
+  sequences: []
+  min_tracklet_length: 60
+  min_visibility: 0.5
+
+tracker:
+  names:
+    - csrt
+  params: {}
+
+detector:
+  name: yolov8
+  confidence: 0.5
+  nms_threshold: 0.45
+  classes:
+    - 0
+  device: cpu
+
+debug:
+  enabled: false
+  display: true
+  record_video: false
+
+output:
+  dir: outputs
+  formats:
+    - csv
+    - json
+    - markdown
+  plots: true
+  metrics: all

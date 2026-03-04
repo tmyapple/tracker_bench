@@ -1,1 +1,27 @@
 # Debug mode configuration
+mode: sot
+
+dataset:
+  name: mot17
+  split: train
+  sequences: []
+  min_tracklet_length: 60
+  min_visibility: 0.5
+
+tracker:
+  names:
+    - csrt
+  params: {}
+
+debug:
+  enabled: true
+  display: true
+  record_video: true
+  output_dir: outputs/debug
+
+output:
+  dir: outputs/debug
+  formats:
+    - csv
+  plots: false
+  metrics: sot

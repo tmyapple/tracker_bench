@@ -75,9 +75,23 @@ class BenchConfig(BaseModel):
 
 def load_config(path: Path) -> BenchConfig:
     """Load and validate config from YAML file."""
-    raise NotImplementedError
+    import yaml
+    with open(path) as f:
+        data = yaml.safe_load(f) or {}
+    return BenchConfig(**data)
 
 
 def merge_configs(base: BenchConfig, override: dict) -> BenchConfig:
     """Merge a base config with override values."""
-    raise NotImplementedError
+    base_dict = base.model_dump()
+    _deep_merge(base_dict, override)
+    return BenchConfig(**base_dict)
+
+
+def _deep_merge(base: dict, override: dict) -> None:
+    """Recursively merge override into base dict."""
+    for key, value in override.items():
+        if key in base and isinstance(base[key], dict) and isinstance(value, dict):
+            _deep_merge(base[key], value)
+        else:
+            base[key] = value

@@ -1,1 +1,27 @@
 # MOT17 SOT-mode configuration
+mode: sot
+
+dataset:
+  name: mot17
+  split: train
+  sequences: []
+  min_tracklet_length: 60
+  min_visibility: 0.5
+
+tracker:
+  names:
+    - csrt
+    - kcf
+    - mosse
+    - medianflow
+    - mil
+  params: {}
+
+output:
+  dir: outputs/mot17_sot
+  formats:
+    - csv
+    - json
+    - markdown
+  plots: true
+  metrics: all

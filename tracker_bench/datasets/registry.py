@@ -26,3 +26,8 @@ class DatasetRegistry:
     def list(cls) -> list[str]:
         """List registered dataset names."""
         return list(cls._datasets.keys())
+
+
+# Register built-in datasets
+from tracker_bench.datasets.motchallenge import MOTChallengeDataset
+DatasetRegistry.register("mot17", MOTChallengeDataset)

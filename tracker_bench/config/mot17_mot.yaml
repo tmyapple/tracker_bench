@@ -1,1 +1,22 @@
 # MOT17 MOT-mode configuration
+mode: mot
+
+dataset:
+  name: mot17
+  split: train
+  sequences: []
+  min_tracklet_length: 60
+  min_visibility: 0.5
+
+tracker:
+  names: []
+  params: {}
+
+output:
+  dir: outputs/mot17_mot
+  formats:
+    - csv
+    - json
+    - markdown
+  plots: true
+  metrics: all
