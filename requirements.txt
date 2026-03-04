@@ -1,0 +1,11 @@
+opencv-contrib-python>=4.8
+numpy>=1.24
+pydantic>=2.0
+pyyaml>=6.0
+tqdm>=4.65
+matplotlib>=3.7
+torch>=2.0
+onnxruntime>=1.15
+trackeval>=0.1
+motmetrics>=1.2
+requests>=2.28
