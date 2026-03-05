@@ -7,13 +7,15 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
+from tracker_bench.config.settings import resolve_data_root
+
 
 class DatasetConfig(BaseModel):
     """Dataset configuration."""
     model_config = {"extra": "forbid"}
 
     name: str = "mot17"
-    root: Path = Path("~/.cache/tracker_bench/mot17").expanduser()
+    root: Path = Field(default_factory=resolve_data_root)
     split: str = "train"
     sequences: list[str] = Field(default_factory=list)
     min_tracklet_length: int = 60

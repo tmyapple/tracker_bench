@@ -45,8 +45,10 @@ def run_debug(
     """Run debug/interactive mode."""
     from tracker_bench.debug.recorder import DebugRecorder
 
+    from tracker_bench.config.settings import resolve_data_root
+
     dataset_cls = DatasetRegistry.get(dataset_name)
-    dataset = dataset_cls(root=Path("~/.cache/tracker_bench/mot17").expanduser())
+    dataset = dataset_cls(root=resolve_data_root())
     seq_data = dataset.load_sequence(sequence_id)
     seq = seq_data.sequence
 

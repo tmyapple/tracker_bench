@@ -14,12 +14,14 @@ logger = logging.getLogger(__name__)
 
 def cmd_download(args: argparse.Namespace) -> None:
     """Download dataset."""
+    from tracker_bench.config.settings import save_data_root
     from tracker_bench.datasets.downloader import MOT17Downloader
 
     dest = Path(args.root) if args.root else None
     downloader = MOT17Downloader()
     try:
         path = downloader.download(dest=dest)
+        save_data_root(path)
         print(f"Dataset downloaded to: {path}")
     except NotImplementedError:
         print("Download not yet implemented. Please download MOT17 manually from:")
@@ -150,8 +152,10 @@ def cmd_detect(args: argparse.Namespace) -> None:
         "classes": args.classes,
     })
 
+    from tracker_bench.config.settings import resolve_data_root
+
     dataset_cls = DatasetRegistry.get(args.dataset)
-    dataset = dataset_cls(root=Path("~/.cache/tracker_bench/mot17").expanduser())
+    dataset = dataset_cls(root=resolve_data_root())
     sequences = dataset.list_sequences()
 
     if args.sequences:
