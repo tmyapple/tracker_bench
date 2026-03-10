@@ -42,7 +42,17 @@ class SOTRunner:
         # Get sequences
         sequences = dataset.list_sequences()
         if cfg.dataset.sequences:
-            sequences = [s for s in sequences if s.seq_id in cfg.dataset.sequences]
+            seq_set = set(cfg.dataset.sequences)
+            sequences = [
+                s for s in sequences
+                if s.seq_id in seq_set
+                or any(s.seq_id.startswith(prefix + "-") for prefix in seq_set)
+            ]
+        if cfg.dataset.det_type:
+            sequences = [
+                s for s in sequences
+                if s.seq_id.endswith(f"-{cfg.dataset.det_type}")
+            ]
 
         if not sequences:
             logger.warning("No sequences found")

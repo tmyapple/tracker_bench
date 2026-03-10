@@ -33,6 +33,14 @@ def build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--mode", default="sot", choices=["sot", "mot"], help="Benchmark mode")
     bench.add_argument("--trackers", nargs="+", default=None, help="Tracker names")
     bench.add_argument("--sequences", nargs="+", default=None, help="Sequence subset")
+    bench.add_argument(
+        "--det-type", default=None, choices=["DPM", "FRCNN", "SDP"],
+        help="Filter MOT17 sequences by detector type (avoids redundant runs in SOT mode)",
+    )
+    bench.add_argument(
+        "--preset", default=None, choices=["ultra-fast", "fast"],
+        help="Quick-test preset: ultra-fast (MOT17-09, 1 det), fast (MOT17-09+MOT17-02, 1 det)",
+    )
     bench.add_argument("--output", default="outputs", help="Output directory")
     bench.add_argument("--detector", default=None, help="Detector name for inline detection")
     bench.add_argument("--model", default=None, help="Detector model path")
@@ -58,6 +66,12 @@ def build_parser() -> argparse.ArgumentParser:
     detect.add_argument("--sequences", nargs="+", default=None, help="Sequence subset")
     detect.add_argument("--conf", type=float, default=0.5, help="Confidence threshold")
     detect.add_argument("--classes", nargs="+", type=int, default=[0], help="Class IDs to keep")
+
+    # verify
+    verify = sub.add_parser("verify", help="Verify dataset integrity")
+    verify.add_argument("--dataset", default="mot17", help="Dataset name")
+    verify.add_argument("--root", default=None, help="Dataset root (overrides resolved default)")
+    verify.add_argument("--split", default="train", help="Dataset split to verify")
 
     # report
     report = sub.add_parser("report", help="Generate reports from saved results")

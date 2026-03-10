@@ -64,6 +64,16 @@ def cmd_bench(args: argparse.Namespace) -> None:
     else:
         config = BenchConfig()
 
+    # Apply preset defaults before explicit overrides
+    preset_sequences = None
+    preset_det_type = None
+    if args.preset == "ultra-fast":
+        preset_sequences = ["MOT17-09"]
+        preset_det_type = "SDP"
+    elif args.preset == "fast":
+        preset_sequences = ["MOT17-09", "MOT17-02"]
+        preset_det_type = "SDP"
+
     overrides = {}
     if args.dataset:
         overrides.setdefault("dataset", {})["name"] = args.dataset
@@ -73,6 +83,12 @@ def cmd_bench(args: argparse.Namespace) -> None:
         overrides.setdefault("tracker", {})["names"] = args.trackers
     if args.sequences:
         overrides.setdefault("dataset", {})["sequences"] = args.sequences
+    elif preset_sequences:
+        overrides.setdefault("dataset", {})["sequences"] = preset_sequences
+    if args.det_type:
+        overrides.setdefault("dataset", {})["det_type"] = args.det_type
+    elif preset_det_type:
+        overrides.setdefault("dataset", {})["det_type"] = preset_det_type
     if args.output:
         overrides.setdefault("output", {})["dir"] = args.output
     if args.metrics:
@@ -215,6 +231,17 @@ def cmd_report(args: argparse.Namespace) -> None:
     print(f"Reports saved to: {output_dir}")
 
 
+def cmd_verify(args: argparse.Namespace) -> None:
+    """Verify dataset integrity."""
+    from tracker_bench.config.settings import resolve_data_root
+    from tracker_bench.datasets.verify import verify_mot17
+
+    root = Path(args.root) if args.root else resolve_data_root()
+    report = verify_mot17(root, split=args.split)
+    print(report.summary())
+    sys.exit(0 if report.ok else 1)
+
+
 COMMANDS = {
     "download": cmd_download,
     "list-datasets": cmd_list_datasets,
@@ -223,6 +250,7 @@ COMMANDS = {
     "debug": cmd_debug,
     "detect": cmd_detect,
     "report": cmd_report,
+    "verify": cmd_verify,
 }
 
 

@@ -1,7 +1,7 @@
 # Tracking Evaluation
 
 ## Project State
-Fully implemented — all core features complete, 83 tests passing.
+Fully implemented — all core features complete, 100 tests passing.
 
 ## Repository
 - Remote: `origin` → `../repos/tracking_evaluation.git`
@@ -37,25 +37,32 @@ ruff check --fix tracker_bench/ tests/
 - **Detectors**: Must subclass `BaseDetector`
 - **Runner contract**: SOT runner never stops early — continues to end of tracklet even on failure
 
+## CLI Flags (bench subcommand)
+- `--preset ultra-fast|fast` — Quick-test presets (ultra-fast: MOT17-09-SDP only; fast: MOT17-09+MOT17-02, SDP)
+- `--det-type DPM|FRCNN|SDP` — Filter MOT17 sequences by detector variant (avoids 3x redundant runs)
+- `--trackers`, `--sequences`, `--mode`, `--config`, `--output` — Standard overrides
+
 ## Critical Files
 - `tracker_bench/config/schema.py` — Pydantic config models, `load_config()`, `merge_configs()`
 - `tracker_bench/trackers/base_sot.py` — SOT tracker ABC
 - `tracker_bench/evaluation/runner_sot.py` — Core SOT evaluation loop
 - `tracker_bench/evaluation/sot_metrics.py` — IoU, success/precision curves, `compute_sot_metrics()`
 - `tracker_bench/evaluation/results_schema.py` — `ResultsBundle` and all metric models
+- `tracker_bench/datasets/verify.py` — Dataset integrity verification (`verify` subcommand)
 - `tests/conftest.py` — Shared fixtures (`synthetic_frame`, `synthetic_sequence`)
 
 ## Project Layout
 ```
 tracker_bench/
   __init__.py              # __version__ = "0.1.0"
-  cli/main.py, args.py     # argparse with 7 subcommands
+  cli/main.py, args.py     # argparse with 8 subcommands
   config/schema.py          # BenchConfig + nested models
   config/*.yaml             # 4 YAML presets
   datasets/motchallenge.py  # MOT17 reader + GT parser
   datasets/downloader.py    # Download + SHA256 verify
   datasets/cache.py         # ~/.cache/tracker_bench/
   datasets/registry.py      # DatasetRegistry (mot17 registered)
+  datasets/verify.py        # Dataset integrity verification
   trackers/base_sot.py      # BaseSingleObjectTracker ABC
   trackers/base_mot.py      # BaseMultiObjectTracker ABC
   trackers/opencv_legacy.py # CSRT, KCF, MOSSE, MedianFlow, MIL
@@ -74,7 +81,7 @@ tracker_bench/
   evaluation/mot_metrics/   # TrackEval wrapper, MOTChallenge formatters
   debug/interactive.py      # ROI selection, overlay, hotkeys
   debug/recorder.py         # Video + CSV export
-tests/                      # 83 tests across 12 files
+tests/                      # 100 tests across 15 files
 ```
 
 ## Known Remaining Work

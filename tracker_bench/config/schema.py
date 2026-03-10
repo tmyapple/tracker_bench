@@ -18,6 +18,7 @@ class DatasetConfig(BaseModel):
     root: Path = Field(default_factory=resolve_data_root)
     split: str = "train"
     sequences: list[str] = Field(default_factory=list)
+    det_type: Optional[str] = None
     min_tracklet_length: int = 60
     min_visibility: float = 0.5
 

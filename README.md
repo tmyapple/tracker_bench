@@ -12,11 +12,13 @@ Benchmarking tool for OpenCV trackers evaluated on the [MOT17](https://motchalle
   - [MOT Benchmarks](#mot-benchmarks)
   - [Offline Detection](#offline-detection)
   - [Debug / Interactive Mode](#debug--interactive-mode)
+  - [Verify Dataset](#verify-dataset)
   - [Regenerate Reports](#regenerate-reports)
 - [Configuration](#configuration)
 - [Output Artifacts](#output-artifacts)
 - [Built-in Trackers](#built-in-trackers)
 - [Writing a Custom Tracker](#writing-a-custom-tracker)
+- [Leaderboard](#leaderboard)
 - [Tests](#tests)
 - [Project Structure](#project-structure)
 
@@ -180,6 +182,23 @@ Run on specific sequences only:
 tracker-bench bench --mode sot --trackers csrt --sequences MOT17-02-DPM MOT17-04-DPM
 ```
 
+Use a quick-test preset to evaluate on a small subset of sequences:
+
+```bash
+# ultra-fast: 1 sequence (MOT17-09-SDP), great for smoke tests
+tracker-bench bench --mode sot --trackers csrt --preset ultra-fast
+
+# fast: 2 sequences (MOT17-09 + MOT17-02, SDP detector variant)
+tracker-bench bench --mode sot --trackers csrt --preset fast
+```
+
+Filter by MOT17 detector type to avoid redundant runs (each sequence has DPM, FRCNN, SDP variants):
+
+```bash
+# Run only the SDP detector variant for each base sequence
+tracker-bench bench --mode sot --trackers csrt --det-type SDP
+```
+
 Specify a custom output directory:
 
 ```bash
@@ -258,6 +277,22 @@ tracker-bench debug --sequence MOT17-02-DPM --roi-file roi.json
 | `o` | Toggle overlay display |
 
 The overlay shows ground-truth and prediction bounding boxes plus on-screen stats (FPS, IoU, center error, failure count).
+
+### Verify Dataset
+
+Check that the downloaded MOT17 dataset is complete and well-formed:
+
+```bash
+tracker-bench verify
+```
+
+Verify a specific root or split:
+
+```bash
+tracker-bench verify --root /path/to/mot17 --split train
+```
+
+The command checks directory structure, expected sequences (21 for train), frame counts, GT parseability, and image resolution consistency. Exit code is 0 if everything is OK, 1 if issues are found.
 
 ### Regenerate Reports
 
@@ -439,6 +474,26 @@ See `tracker_bench/trackers/examples/my_custom_sot_tracker.py` for a complete te
 
 Subclass `BaseMultiObjectTracker` and implement `initialize()`, `update()`, and `finalize()`. See `tracker_bench/trackers/examples/my_custom_mot_tracker.py` for a template.
 
+## Leaderboard
+
+SOT benchmark results on MOT17 train split, ranked by Success AUC:
+
+| Rank | Tracker | Seqs | Tracklets | Mean IoU | Success AUC | S@0.5 | S@0.75 | Prec@20 | Prec@10 | Failures | FPS |
+|------|---------|------|-----------|----------|-------------|-------|--------|---------|---------|----------|-----|
+| 1 | **CSRT** | 21 | 1128 | 0.570 | 0.572 | 0.678 | 0.415 | 0.715 | 0.567 | 72,870 | 38.7 |
+| 2 | **KCF** | 21 | 1128 | 0.526 | 0.536 | 0.572 | 0.456 | 0.760 | 0.650 | 130,986 | 38.3 |
+| 3 | **MedianFlow** | 21 | 1128 | 0.510 | 0.515 | 0.546 | 0.419 | 0.656 | 0.574 | 113,052 | 100.3 |
+| 4 | **MIL** * | 1 | 28 | 0.436 | 0.447 | 0.469 | 0.309 | 0.455 | 0.388 | 1,874 | 18.0 |
+| 5 | **MOSSE** | 21 | 1128 | 0.331 | 0.352 | 0.381 | 0.273 | 0.684 | 0.560 | 203,916 | 1491.5 |
+
+\* MIL was tested with the `ultra-fast` preset (MOT17-09-SDP only, 28 tracklets). All other trackers ran on the full 21-sequence train split (1128 tracklets).
+
+**Key observations:**
+- **Best overall accuracy**: CSRT (AUC 0.572)
+- **Most precise (Prec@20)**: KCF (0.760)
+- **Fewest failures**: CSRT (72,870)
+- **Fastest**: MOSSE (1491 FPS, 0.3ms median latency)
+
 ## Tests
 
 Run the full test suite:
@@ -465,7 +520,7 @@ Lint:
 ruff check tracker_bench/ tests/
 ```
 
-The test suite includes 83 tests covering config validation, GT parsing, tracker interfaces, SOT runner, IoU/metrics computation, aggregations, reports, compliance, detectors, MOT formatters, and debug recording.
+The test suite includes 100 tests across 15 files covering config validation, GT parsing, tracker interfaces, SOT runner, IoU/metrics computation, aggregations, reports, compliance, detectors, MOT formatters, debug recording, dataset verification, and settings persistence.
 
 ## Project Structure
 
@@ -486,6 +541,7 @@ tracker_bench/
     downloader.py        -- Dataset downloader with SHA256 verification
     cache.py             -- Cache directory management
     registry.py          -- Dataset registry
+    verify.py            -- Dataset integrity verification
   trackers/
     base_sot.py          -- BaseSingleObjectTracker ABC
     base_mot.py          -- BaseMultiObjectTracker ABC
@@ -524,6 +580,9 @@ tests/
   test_detector.py       -- Detector ABC and preprocessing tests
   test_mot_formatter.py  -- MOTChallenge format tests
   test_debug.py          -- Debug recorder tests
+  test_settings.py       -- Settings persistence tests
+  test_trackeval_smoke.py -- TrackEval integration placeholder
+  test_verify.py         -- Dataset verification tests
 ```
 
 ## License
